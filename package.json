@@ -1,0 +1,13 @@
+{
+  "name": "react-blog",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently --kill-others --names client,api \"npm --prefix client run dev\" \"npm --prefix api start\""
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10"
+  }
+}
