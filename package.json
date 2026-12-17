@@ -2,7 +2,10 @@
   "name": "react-blog",
   "private": true,
   "scripts": {
-    "dev": "concurrently --kill-others --names client,api \"npm --prefix client run dev\" \"npm --prefix api start\""
+    "dev": "concurrently --kill-others --names client,api \"npm --prefix client run dev\" \"npm --prefix api start\"",
+    "build": "npm ci --prefix api --omit=dev && npm ci --prefix client --include=dev && npm --prefix client run build",
+    "db:init": "node api/init-db.js",
+    "start": "npm run db:init && node api/index.js"
   },
   "devDependencies": {
     "concurrently": "^10.1.0"

@@ -1,11 +1,17 @@
 import bcrypt from "bcryptjs"
 import {db} from "../db.js"
 import jwt from "jsonwebtoken"
+import { randomBytes } from "node:crypto"
 
 
 export { register } from "./auth2.js"
 
-const tokenSecret = "jwtkey"
+const production = process.env.NODE_ENV === "production" || Boolean(process.env.RAILWAY_ENVIRONMENT_ID)
+if (production && !process.env.JWT_SECRET) {
+    throw new Error("Set JWT_SECRET before starting the production server.")
+}
+const tokenSecret = process.env.JWT_SECRET || randomBytes(32).toString("hex")
+const cookieOptions = { httpOnly: true, sameSite: "lax", secure: production }
 
 export const requireUser = (req, res, next) => {
     const token = req.cookies.access_token
@@ -39,18 +45,13 @@ export const login = (req, res) => {
         const token = jwt.sign({id: data[0].id}, tokenSecret)
         const {password, ...other} = data[0]
 
-        res.cookie("access_token", token, {
-            httpOnly: true
-        }).status(200).json(other)
+        res.cookie("access_token", token, cookieOptions).status(200).json(other)
     })
 
 }
 
 export const logout = (_req, res) => {
    
-    res.clearCookie("access_token", {
-        sameSite: "none",
-        secure: true
-    }).status(200).json("User has been logged out.")
+    res.clearCookie("access_token", cookieOptions).status(200).json("User has been logged out.")
        
 }
