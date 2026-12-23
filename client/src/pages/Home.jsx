@@ -20,6 +20,8 @@ const getPreview = (html) => {
 const Home = () => {
 
   const [posts, setPosts] = useState([])
+  const [currentPage, setCurrentPage] = useState(1)
+  const postsPerPage = 5
 
   const cat = useLocation().search
 
@@ -28,20 +30,27 @@ const Home = () => {
       try {
         const res = await axios.get(`/api/posts${cat}`)
         setPosts(res.data)
-        
+        setCurrentPage(1)
+
       } catch (error) {
         console.log(error)
-        
+
       }
     }
 
     fetchData()
   }, [cat])
 
+  const lastIndex = currentPage * postsPerPage
+  const firstIndex = lastIndex - postsPerPage
+
+  const currentPosts = posts.slice(firstIndex, lastIndex)
+  const totalPages = Math.ceil(posts.length / postsPerPage)
+
   return (
     <div className='home'>
       <div className="posts">
-        {posts.map(post => (
+        {currentPosts.map(post => (
           <div className="post" key={post.id}>
             {post.img && (
               <div className="img">
@@ -59,6 +68,34 @@ const Home = () => {
           </div>
         ))}
       </div>
+
+      {totalPages > 1 && (
+        <div className="pagination">
+          <button
+            disabled={currentPage === 1}
+            onClick={() => setCurrentPage(currentPage - 1)}
+          >
+            Previous
+          </button>
+
+          {Array.from({ length: totalPages }, (_, index) => (
+            <button
+              key={index}
+              className={currentPage === index + 1 ? "active" : ""}
+              onClick={() => setCurrentPage(index + 1)}
+            >
+              {index + 1}
+            </button>
+          ))}
+
+          <button
+            disabled={currentPage === totalPages}
+            onClick={() => setCurrentPage(currentPage + 1)}
+          >
+            Next
+          </button>
+        </div>
+      )}
     </div>
   )
 }

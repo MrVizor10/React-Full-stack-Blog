@@ -1,6 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import { Link } from "react-router-dom";
 import { getPostImageUrl } from "../postImageUrl";
 
 const Menu = ({cat, currentPostId}) => {
@@ -58,7 +59,7 @@ const Menu = ({cat, currentPostId}) => {
             <div className="post" key={post.id}>
                 <img src={getPostImageUrl(post.img)} alt='' />
                 <h2>{post.title}</h2>
-                <button>Read More</button>
+                <Link className="link read-more" to={`/post/${post.id}`}>Read More</Link>
 
             </div>
         ))}

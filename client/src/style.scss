@@ -1,6 +1,7 @@
 $lightGreen: #b9e7e7;
 
 body {
+  margin: 0;
   font-family:
     system-ui,
     -apple-system,
@@ -20,8 +21,9 @@ textarea {
   display: flex;
   justify-content: center;
 
-  .container {
-    width: 1024px;
+  > .container {
+    width: min(1024px, 100% - 40px);
+    overflow-wrap: anywhere;
 
     .link {
       text-decoration: none;
@@ -33,7 +35,8 @@ textarea {
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      height: 100vh;
+      min-height: 100vh;
+      min-height: 100dvh;
       background-color: $lightGreen;
 
       h1 {
@@ -47,7 +50,7 @@ textarea {
         flex-direction: column;
         padding: 10px;
         background-color: white;
-        width: 200px;
+        width: min(200px, 100% - 40px);
         gap: 20px;
 
         input {
@@ -92,16 +95,23 @@ textarea {
 
         .links {
           display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
           align-items: center;
           gap: 10px;
 
           h6 {
+            margin: 0;
             font-size: 16px;
             font-weight: 300;
           }
 
           span {
             cursor: pointer;
+
+            &:empty {
+              display: none;
+            }
           }
 
           .write {
@@ -109,11 +119,14 @@ textarea {
             width: 50px;
             height: 50px;
             border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
             font-weight: 300;
             border: 1px solid white;
+
+            .link {
+              display: grid;
+              place-items: center;
+              height: 100%;
+            }
 
             &:hover {
               color: teal;
@@ -130,6 +143,8 @@ textarea {
       padding: 20px;
       background-color: $lightGreen;
       display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
       align-items: center;
       justify-content: space-between;
       img {
@@ -138,6 +153,34 @@ textarea {
     }
 
     .home {
+
+      .pagination {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 50px 0;
+
+        button {
+          padding: 10px 15px;
+          border: 1px solid teal;
+          background-color: white;
+          color: teal;
+          cursor: pointer;
+
+          &:hover:not(:disabled),
+          &.active {
+            background-color: teal;
+            color: white;
+          }
+
+          &:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+          }
+        }
+      }
+      
       .posts {
         margin-top: 50px;
         display: flex;
@@ -146,14 +189,17 @@ textarea {
 
         .post {
           display: flex;
-          gap: 100px;
+          gap: clamp(40px, 8vw, 100px);
 
-          &:nth-child(2n + 1) {
-            flex-direction: row-reverse;
+          @media (width > 768px) {
+            &:nth-child(odd) {
+              flex-direction: row-reverse;
+            }
           }
 
           .img {
             flex: 2;
+            min-width: 0;
             position: relative;
 
             &::after {
@@ -168,6 +214,7 @@ textarea {
             }
 
             img {
+              display: block;
               width: 100%;
               max-height: 400px;
               object-fit: cover;
@@ -181,7 +228,7 @@ textarea {
             justify-content: space-between;
 
             h1 {
-              font-size: 48px;
+              font-size: clamp(26px, 4.5vw, 48px);
             }
 
             p {
@@ -219,6 +266,7 @@ textarea {
 
       .content {
         flex: 5;
+        min-width: 0;
         display: flex;
         flex-direction: column;
         gap: 30px;
@@ -237,6 +285,7 @@ textarea {
 
           img,
           .avatar-placeholder {
+            flex-shrink: 0;
             width: 50px;
             height: 50px;
             border-radius: 50%;
@@ -247,6 +296,10 @@ textarea {
             display: grid;
             place-items: center;
             background-color: #eee;
+          }
+
+          .info {
+            min-width: 0;
           }
 
           span {
@@ -282,7 +335,7 @@ textarea {
         }
 
         h1 {
-          font-size: 42px;
+          font-size: clamp(28px, 4vw, 42px);
           color: #333;
         }
 
@@ -294,10 +347,15 @@ textarea {
         .post-body {
           white-space: pre-wrap;
         }
+
+        pre {
+          overflow-x: auto;
+        }
       }
 
       .menu {
         flex: 2;
+        min-width: 0;
         display: flex;
         flex-direction: column;
         gap: 25px;
@@ -322,10 +380,10 @@ textarea {
             color: #555;
           }
 
-          button {
+          .read-more {
             width: max-content;
             padding: 10px 20px;
-            border: none;
+            font-size: 14px;
             cursor: pointer;
             background-color: white;
             border: 1px solid teal;
@@ -337,18 +395,18 @@ textarea {
               color: black;
             }
           }
-
         }
       }
     }
 
-    .add{
+    .add {
       margin-top: 20px;
       display: flex;
       gap: 20px;
 
-      .content{
+      .content {
         flex: 5;
+        min-width: 0;
         display: flex;
         flex-direction: column;
         gap: 20px;
@@ -359,25 +417,32 @@ textarea {
           border: 1px solid lightgray;
         }
 
-        .editorContainer{
+        .editorContainer {
           height: 300px;
-          overflow: scroll;
+          overflow: auto;
           border: 1px solid lightgray;
 
-          .editor{
+          .editor {
+            display: flex;
+            flex-direction: column;
             height: 100%;
-            border: none; 
+            border: none;
+
+            .ql-container {
+              flex: 1;
+              min-height: 0;
+            }
           }
         }
       }
 
-      .menu{
+      .menu {
         flex: 2;
         display: flex;
         flex-direction: column;
         gap: 20px;
 
-        .item{
+        .item {
           border: 1px solid lightgray;
           padding: 10px;
           flex: 1;
@@ -387,20 +452,22 @@ textarea {
           font-size: 12px;
           color: #555;
 
-          h1{
+          h1 {
             font-size: 20px;
           }
 
-          .file{
+          .file {
             text-decoration: underline;
             cursor: pointer;
           }
 
-          .buttons{
+          .buttons {
             display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
             justify-content: space-between;
 
-            :first-child{
+            :first-child {
               cursor: pointer;
               color: teal;
               background-color: white;
@@ -408,22 +475,170 @@ textarea {
               padding: 3px 5px;
             }
 
-            :last-child{
+            :last-child {
               cursor: pointer;
               color: teal;
               background-color: white;
               border: 1px solid teal;
-              padding: 3px 5px ;
+              padding: 3px 5px;
             }
           }
 
-          .cat{
+          .cat {
             display: flex;
             align-items: center;
             gap: 2px;
             color: teal;
           }
         }
+      }
+    }
+
+    @media (max-width: 900px) {
+      .navbar .container {
+        flex-direction: column;
+
+        .logo img {
+          width: 90px;
+        }
+
+        .links {
+          width: 100%;
+          gap: 0;
+
+          > .link,
+          > span:not(.write) {
+            padding: 12px 8px;
+            text-align: center;
+          }
+
+          > .link:has(h6) {
+            padding-inline: 0;
+            flex-basis: calc(100% / 6);
+
+            @media (max-width: 680px) {
+              flex-basis: calc(100% / 3);
+
+              h6 {
+                font-size: clamp(12px, 4vw, 14px);
+              }
+            }
+          }
+
+          .write {
+            width: 44px;
+            height: 44px;
+            margin-left: 8px;
+          }
+        }
+      }
+    }
+
+    @media (max-width: 768px) {
+      button,
+      input,
+      .ql-editor {
+        font-size: 16px;
+      }
+
+      .auth form {
+        width: min(300px, 100% - 40px);
+      }
+
+      .home .posts {
+        margin-top: 24px;
+        gap: 52px;
+
+        .post {
+          flex-direction: column;
+          gap: 24px;
+
+          .img {
+            margin-left: 10px;
+
+            &::after {
+              top: 10px;
+              left: -10px;
+            }
+          }
+
+          .content {
+            gap: 14px;
+
+            h1,
+            p {
+              margin: 0;
+            }
+
+            p {
+              font-size: 16px;
+              line-height: 1.5;
+            }
+          }
+        }
+      }
+
+      .single,
+      .add {
+        flex-direction: column;
+        gap: 32px;
+      }
+
+      .single {
+        .content {
+          gap: 18px;
+
+          > img {
+            height: auto;
+            max-height: 300px;
+          }
+
+          h1,
+          p {
+            margin: 0;
+          }
+
+          p {
+            text-align: left;
+            line-height: 1.65;
+          }
+
+          .edit a,
+          .edit button {
+            padding: 10px;
+          }
+        }
+
+        .menu .post h2 {
+          margin: 0;
+          font-size: 20px;
+        }
+      }
+
+      .add .menu .item {
+        gap: 12px;
+        padding: 16px;
+        font-size: 16px;
+
+        h1 {
+          margin: 0;
+        }
+
+        .buttons button {
+          flex: 1 0 auto;
+          padding: 10px;
+        }
+
+        .cat label {
+          flex: 1;
+          padding: 6px;
+        }
+      }
+
+      footer {
+        margin-top: 48px;
+        padding: 16px;
+        justify-content: center;
       }
     }
   }
